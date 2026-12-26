@@ -14,6 +14,12 @@
 
 在本项目的新 Codex 对话中显式使用 `$research-collaboration 接续 MA_debate，只分析现状`。若当前会话尚未发现 Skill，可直接要求按 .agents/skills/research-collaboration/SKILL.md 操作。其他项目不会自动加载本项目 Skill。
 
+在已调用的 Skill 内，重要方法选择会触发[调研与应用流程](.agents/skills/research-collaboration/references/research.md)。外部检索由当前智能体使用可用工具完成。可用下面的任务检查一次回答。
+
+> $research-collaboration 调研 LongMemEval 是否支持 R&M 的两级记忆目录。核对原文，对照 ram.py 提出最小验证方案，只讨论。
+
+检查回答能否指出论文能支持的评估维度、目录选择还缺什么证据，以及怎样对照测试。讨论期间不改文件。写入授权独立于调研，多个来源可随论断放在正文，保留原有 source 字段。
+
 只读命令依赖 Python 3.10+ 和 PyYAML 6。以下是本机验证过的 PowerShell 调用，在 R&M 根目录执行。
 
 ```powershell

@@ -1,6 +1,6 @@
 interface:
   display_name: "R&M 科研协作"
-  short_description: "接续科研项目，从工作证据整理可复用知识与分级候选记忆，保留审阅边界"
-  default_prompt: "请用 $research-collaboration 接续 R&M 项目，说明当前证据与下一步。"
+  short_description: "调研原始来源，比较方法与验证方案，接续项目并整理知识和分级记忆"
+  default_prompt: "请用 $research-collaboration 调研当前项目的备选方法，核对原始依据并提出可验证的建议。"
 policy:
   allow_implicit_invocation: false
