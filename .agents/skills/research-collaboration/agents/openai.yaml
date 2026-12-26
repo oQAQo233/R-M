@@ -1,0 +1,6 @@
+interface:
+  display_name: "R&M 科研协作"
+  short_description: "接续科研项目，从工作证据整理可复用知识与分级候选记忆，保留审阅边界"
+  default_prompt: "请用 $research-collaboration 接续 R&M 项目，说明当前证据与下一步。"
+policy:
+  allow_implicit_invocation: false

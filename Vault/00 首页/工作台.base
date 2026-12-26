@@ -1,0 +1,51 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("99 模板")'
+    - 'example != true'
+properties:
+  note.project:
+    displayName: 项目
+  note.scope:
+    displayName: 范围
+  note.status:
+    displayName: 状态
+  note.review:
+    displayName: 审阅
+  note.source:
+    displayName: 来源
+  note.topic:
+    displayName: 主题
+  note.next:
+    displayName: 下一步
+  note.handoff:
+    displayName: 交接
+views:
+  - type: table
+    name: 知识索引
+    filters: 'file.inFolder("03 知识笔记") && type == "knowledge"'
+    order: [file.name, topic, source]
+  - type: table
+    name: 项目进度
+    filters: 'file.inFolder("02 记录库") && type == "project"'
+    order: [file.name, status, next, handoff]
+  - type: table
+    name: 待我处理
+    filters: 'file.inFolder("02 记录库") && type != "project" && (review == "pending" || review == "explain" || review == "revision")'
+    order: [file.name, project, review, status]
+  - type: table
+    name: 最近工作
+    filters: 'file.inFolder("02 记录库") && type != "project"'
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 15
+    order: [file.name, project, status, file.mtime]
+  - type: table
+    name: 候选记忆
+    filters: 'file.inFolder("01 记忆库") && type == "memory" && status == "candidate"'
+    order: [file.name, scope, source]
+  - type: table
+    name: 生效记忆
+    filters: 'file.inFolder("01 记忆库") && type == "memory" && status == "active"'
+    order: [file.name, scope, source]
